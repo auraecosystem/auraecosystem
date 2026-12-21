@@ -7,6 +7,16 @@ Aura Ecosystem is an experimental collection of documentation, web assets, and s
 
 > **Status:** Experimental. Documentation includes proposals and reference material; verify implementation in source before treating a described capability as available.
 
+## Architecture and roadmap
+
+The ecosystem is being organized as independent modules with explicit interfaces—not as a forced monolithic application. The architecture documents define module boundaries, capability maturity labels, integration contracts, and staged delivery.
+
+- [Documentation map](docs/README.md)
+- [Architecture overview](docs/architecture/README.md)
+- [Repository inventory and audit baseline](docs/architecture/repository-inventory.md)
+- [Roadmap](docs/architecture/roadmap.md)
+- [ADR 0001: Modular by default](docs/architecture/decisions/0001-modular-by-default.md)
+
 ## What’s in the repository
 
 | Path | Purpose |
@@ -15,11 +25,11 @@ Aura Ecosystem is an experimental collection of documentation, web assets, and s
 | `main.dart` | Separate minimal Dart HTTP example using DartPad endpoints |
 | `test/` | Mocked HTTP tests for the album-fetch example |
 | `requirements.txt` | Python data analysis, visualization, Jupyter, and test dependencies |
-| `Docs/` and `docs/` | Project notes and additional documentation; these are separate, case-sensitive paths |
+| `Docs/` and `docs/` | Existing project notes and architecture documentation; these are separate, case-sensitive paths |
 | `src/` | Experimental project notes and a small PDF-processing script |
 | `MCPToolsListView.swift` | SwiftUI view for searching and listing MCP server tools |
 | `mcp_config.default.json` | Empty starter MCP server configuration |
-| `.github/workflows/` | GitHub Pages deployment and notebook CI workflows |
+| `.github/workflows/` | GitHub Pages deployment and notebook/Python CI workflows |
 | `llms/`, `lmstudio.ai/`, `webllms/` | Collected LLM- and LM Studio-related materials |
 | `web.dev/`, `static/` | Miscellaneous web, UI, and static content |
 
@@ -51,7 +61,7 @@ The Python requirements include pandas, NumPy, Matplotlib, Seaborn, IPython, Jup
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\Activate.ps1
+source .venv/bin/activate  # Windows: .venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 jupyter notebook
@@ -59,7 +69,7 @@ jupyter notebook
 
 ### Notebook CI status
 
-`.github/workflows/notebook-ci.yml` asks `nbconvert` to execute `notebook/Notebook.ipynb`. There is no top-level `notebook/` directory or `Notebook/` directory in this repository’s root listing, so that workflow path does not match the checked-in layout. Update the workflow to point to a real notebook or add the intended notebook before relying on this CI check.
+`.github/workflows/notebook-ci.yml` asks `nbconvert` to execute `notebook/Notebook.ipynb`. No matching top-level notebook directory was present in the inspected root listing, and the workflow targets `main` while this fork's observed default branch is `Auraecosystem`. Treat this workflow as needing repair before relying on it as a validation gate.
 
 ## MCP and LM Studio
 
@@ -74,7 +84,7 @@ Two workflows are configured to deploy on pushes to `main`:
 - `static.yml` uploads the repository root as the Pages artifact.
 - `jekyll.yml` builds the repository with Jekyll and uploads its `_site` output.
 
-Both workflows deploy to GitHub Pages, but their YAML files do not establish which deployment is currently active. Check repository Pages settings and the recent Actions deployment history to confirm the active publishing source. The Jekyll workflow also relies on a working Bundler/Jekyll setup.
+Both workflows deploy to GitHub Pages, but repository metadata for this fork currently reports Pages disabled. The workflow definitions alone do not prove a published deployment. Confirm the intended publishing source and Pages settings before enabling or changing deployment automation. The Jekyll workflow also relies on a working Bundler/Jekyll setup.
 
 ## Proposed research concepts
 
@@ -82,7 +92,7 @@ Project documentation discusses ideas such as `.xlsl`, `.xqsl`, `.xsim`, `.xrls`
 
 ## Contributing
 
-Contributions should state which part of this multi-project repository they affect, list any external dependencies, and distinguish implemented behavior from design proposals. Test Dart/Flutter code in a configured Flutter project and validate notebook changes against their actual paths.
+Contributions should state which part of this multi-project repository they affect, list any external dependencies, and distinguish implemented behavior from design proposals. Test Dart/Flutter code in a configured Flutter project and validate notebook changes against their actual paths. See the [architecture and repository inventory](docs/architecture/README.md) for the current conventions.
 
 ## License
 
